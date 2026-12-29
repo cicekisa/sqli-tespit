@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection Tespiti</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232454c6'/><path d='M13 6h7l-3 13h-4z' fill='white'/></svg>">
+<script>
+  // Tema, sayfa çizilmeden önce ayarlanır ki ekran yanıp sönmesin
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik";
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="#analiz"><span class="marka-isaret" aria-hidden="true"></span>SQL Injection Tespiti</a>
+  <nav aria-label="Ekranlar">
+    <a href="#analiz">Analiz</a>
+    <a href="#sonuc">Sonuç</a>
+    <a href="#modeller">Modeller</a>
+    <a href="#gecmis">Geçmiş</a>
+  </nav>
+  <button id="tema" class="dugme-sade" type="button"></button>
+</header>
+
+<main>
+  <p id="baglanti" class="baglanti" role="alert" hidden></p>
+
+  <!-- 4.1 Girdi Analiz -->
+  <section id="ekran-analiz" class="ekran" hidden>
+    <h1 tabindex="-1">Bu metin veritabanına zarar verir mi?</h1>
+    <p class="giris">Bir arama kutusuna ya da giriş formuna yazılabilecek herhangi bir metni yazın. Siz yazarken kontrol edilir.</p>
+
+    <form id="form">
+      <div id="kutu" class="kutu" data-seviye="">
+        <label for="metin">Kontrol edilecek metin</label>
+        <textarea id="metin" rows="3" maxlength="5000" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Örneğin: ahmet"></textarea>
+        <div class="durum">
+          <svg id="alarm" class="alarm" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M12 2 1 21h22L12 2Z"/><path class="unlem" d="M12 9v5.5M12 17v1.2"/></svg>
+          <span id="durum" aria-live="polite">Yazmaya başlayın.</span>
+        </div>
+      </div>
+      <div class="eylem">
+        <button class="dugme" type="submit" id="gonder" disabled>Tam analiz yap</button>
+        <span class="ipucu">veya <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+      </div>
+    </form>
+
+    <div class="sorgu-alani">
+      <h2>Korumasız bir sitede oluşacak sorgu</h2>
+      <pre class="sorgu" id="canli"></pre>
+      <p class="not">Mavi kısım sitenin kendi kodu, işaretli kısım sizin yazdığınız metin.</p>
+    </div>
+
+    <div class="ornekler">
+      <h2>Denemek için örnekler</h2>
+      <div id="ornekler" class="ornek-liste"></div>
+    </div>
+  </section>
+
+  <!-- 4.2 Analiz Sonucu -->
+  <section id="ekran-sonuc" class="ekran" hidden></section>
+
+  <!-- 4.3 Model Performans Paneli -->
+  <section id="ekran-modeller" class="ekran" hidden>
+    <h1 tabindex="-1">Modellerin karşılaştırması</h1>
+    <div id="modeller"></div>
+  </section>
+
+  <!-- 4.4 Analiz Geçmişi -->
+  <section id="ekran-gecmis" class="ekran" hidden>
+    <div class="baslik-satiri">
+      <h1 tabindex="-1">Analiz geçmişi</h1>
+      <button id="temizle" class="dugme-tehlike" type="button" disabled>Geçmişi temizle</button>
+    </div>
+    <div class="araclar">
+      <label class="ara">Metinde ara <input id="ara" type="search" maxlength="200" spellcheck="false" autocomplete="off"></label>
+      <fieldset class="filtre" id="filtre">
+        <legend>Sonuç türü</legend>
+        <label><input type="radio" name="sonuc" value="hepsi" checked><span>Hepsi <b data-say="toplam">0</b></span></label>
+        <label><input type="radio" name="sonuc" value="saldiri"><span>Saldırı <b data-say="saldiri">0</b></span></label>
+        <label><input type="radio" name="sonuc" value="normal"><span>Normal <b data-say="normal">0</b></span></label>
+      </fieldset>
+    </div>
+    <div id="gecmis" aria-live="polite"></div>
+  </section>
+</main>
+
+<dialog id="onay" aria-labelledby="onay-baslik">
+  <h2 id="onay-baslik">Geçmiş tamamen silinsin mi?</h2>
+  <p id="onay-metin"></p>
+  <form method="dialog">
+    <button class="dugme-sade" value="vazgec" autofocus>Vazgeç</button>
+    <button class="dugme-tehlike dolu" value="sil">Geçmişi temizle</button>
+  </form>
+</dialog>
+
+<script src="uygulama.js"></script>
+</body>
+</html>
