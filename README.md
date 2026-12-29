@@ -2,7 +2,7 @@
 
 Bir metnin SQL Injection içerip içermediğini tespit eden web uygulaması. Kullanıcı yazarken anlık uyarı verir; tam analizde sonucu, modelin güvenini, tehlike seviyesini ve metindeki şüpheli yerleri gösterir.
 
-**Hazırlayan:** İsa Çiçek (Proje 8)
+**Hazırlayan:** İsa Çiçek (Proje 6)
 
 ## Hızlı başlangıç (Windows)
 
