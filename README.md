@@ -4,9 +4,17 @@ Bir metnin SQL Injection içerip içermediğini tespit eden web uygulaması. Kul
 
 **Hazırlayan:** İsa Çiçek (Proje 8)
 
-## Kurulum
+## Hızlı başlangıç (Windows)
 
-Python 3.13 ile geliştirildi. Eğitilmiş model repoda hazır geldiği için uygulamayı açmadan önce notebook çalıştırmak gerekmez.
+1. Bilgisayarda [Python](https://www.python.org/downloads/) 3.12 veya üstü kurulu olmalı. Kurarken **Add python.exe to PATH** kutusunu işaretleyin.
+2. Projeyi zip olarak indirdiyseniz önce zip'e sağ tıklayıp **Tümünü ayıkla** deyin. Zip'in içinden açılırsa çalışmaz.
+3. Proje klasöründeki **`BASLAT.bat`** dosyasına çift tıklayın.
+
+İlk açılışta gereken kütüphaneler internetten kurulur, birkaç dakika sürebilir. Uygulama hazır olunca tarayıcıda <http://127.0.0.1:8000> kendiliğinden açılır. Windows güvenlik uyarısı verirse aşağıdaki komutları kullanabilirsiniz.
+
+## Komutlarla kurulum
+
+Python 3.13 ile geliştirildi. Aşağıdaki yol, notebook'lar için gereken kütüphaneleri de kurar. Eğitilmiş model repoda hazır geldiği için uygulamayı açmadan önce notebook çalıştırmak gerekmez.
 
 **Windows (PowerShell):**
 
@@ -85,6 +93,19 @@ Analizi ve eğitimi baştan yapmak için notebook'ları sırayla çalıştırın
 ```powershell
 .\venv\Scripts\python.exe -m notebook notebooks
 ```
+
+## Karşılaşılan sorunlar ve çözümler
+
+| Sorun | İlk yaklaşım | Yerine kullanılan |
+|---|---|---|
+| Saldırıların %94,8'inde yapay çift boşluk vardı, model bunu ezberleyebilirdi | Ham metin | `normallestir` ile standart hale getirilmiş metin |
+| Benzer kayıtlar eğitim ve teste dağılabilirdi | Rastgele ayrım | Şablona göre gruplu ayrım (`StratifiedGroupKFold`) |
+| Naive Bayes düz sayılara yanlış alarm verdi (1.010 hata) | En hızlı model | Logistic Regression |
+| Model `DROP TABLE` saldırısını kaçırdı | Yalnız model | Model ve kural katmanı birlikte |
+| Kurallar zararsız `UNION` sorgularına takıldı (50 yanlış alarm) | Her metinde kesin kural | Eksiksiz SQL sorgularında kararı modele bırakan kural |
+| `BASLAT.bat` zip'in içinden açılınca kapanıyordu | Uyarısız başlatma | Ne yapılacağını söyleyen uyarı |
+
+Ayrıntılar proje raporunun 8. bölümündedir.
 
 ## Sınırlılıklar
 
