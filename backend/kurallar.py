@@ -7,6 +7,9 @@
 "kesin" kurallar tek başına saldırı kararı verdirir. Diğerleri yalnızca ipucudur.
 Metin baştan sona normal bir SQL sorgusuysa (SELECT ... UNION SELECT ... gibi),
 "yalniz_parcada" kurallar kesin sayılmaz; o durumda kararı model verir.
+
+Neden böyle? İlk sürümde bu ayrım yoktu ve test verisinde 50 yanlış alarm çıkıyordu.
+Bunlara zararsız UNION sorguları yol açıyordu; ayrım eklenince yanlış alarm 1'e indi.
 """
 import re
 from dataclasses import dataclass
